@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_risk-as-is" targetNamespace="https://example.org/renat-portfolio">
+  <bpmn:process id="Process_risk-as-is" name="Обработка обращения" isExecutable="false">
+    <bpmn:laneSet id="Lanes_risk-as-is">
+      <bpmn:lane id="A_Trader" name="Трейдер">
+        <bpmn:flowNodeRef>A_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_Ask</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="A_Risk" name="Риск-менеджер">
+        <bpmn:flowNodeRef>A_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_Reply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="A_Start" name="Вопрос возник">
+      <bpmn:outgoing>A_f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="A_Ask" name="Задать вопрос">
+      <bpmn:incoming>A_f1</bpmn:incoming>
+      <bpmn:outgoing>A_f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="A_Review" name="Изучить вопрос">
+      <bpmn:incoming>A_f2</bpmn:incoming>
+      <bpmn:outgoing>A_f3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="A_Reply" name="Подготовить и передать ответ">
+      <bpmn:incoming>A_f3</bpmn:incoming>
+      <bpmn:outgoing>A_f4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="A_End" name="Ответ передан">
+      <bpmn:incoming>A_f4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="A_f1" sourceRef="A_Start" targetRef="A_Ask" name="" />
+    <bpmn:sequenceFlow id="A_f2" sourceRef="A_Ask" targetRef="A_Review" name="" />
+    <bpmn:sequenceFlow id="A_f3" sourceRef="A_Review" targetRef="A_Reply" name="" />
+    <bpmn:sequenceFlow id="A_f4" sourceRef="A_Reply" targetRef="A_End" name="" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_risk-as-is">
+    <bpmndi:BPMNPlane id="Plane_risk-as-is" bpmnElement="Process_risk-as-is">
+      <bpmndi:BPMNShape id="Shape_A_Trader" bpmnElement="A_Trader" isHorizontal="true">
+        <dc:Bounds x="20" y="30" width="1120" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_A_Risk" bpmnElement="A_Risk" isHorizontal="true">
+        <dc:Bounds x="20" y="190" width="1120" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_A_f1" bpmnElement="A_f1">
+        <di:waypoint x="162" y="116.0" />
+        <di:waypoint x="188.5" y="116.0" />
+        <di:waypoint x="188.5" y="115.0" />
+        <di:waypoint x="215" y="115.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A_f2" bpmnElement="A_f2">
+        <di:waypoint x="360" y="115.0" />
+        <di:waypoint x="405.0" y="115.0" />
+        <di:waypoint x="405.0" y="275.0" />
+        <di:waypoint x="450" y="275.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A_f3" bpmnElement="A_f3">
+        <di:waypoint x="595" y="275.0" />
+        <di:waypoint x="647.5" y="275.0" />
+        <di:waypoint x="647.5" y="275.0" />
+        <di:waypoint x="700" y="275.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A_f4" bpmnElement="A_f4">
+        <di:waypoint x="845" y="275.0" />
+        <di:waypoint x="927.5" y="275.0" />
+        <di:waypoint x="927.5" y="276.0" />
+        <di:waypoint x="1010" y="276.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_A_Start" bpmnElement="A_Start">
+        <dc:Bounds x="130" y="100" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_A_Ask" bpmnElement="A_Ask">
+        <dc:Bounds x="215" y="85" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_A_Review" bpmnElement="A_Review">
+        <dc:Bounds x="450" y="245" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_A_Reply" bpmnElement="A_Reply">
+        <dc:Bounds x="700" y="245" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_A_End" bpmnElement="A_End">
+        <dc:Bounds x="1010" y="260" width="32" height="32" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

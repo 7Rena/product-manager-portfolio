@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_risk-to-be" targetNamespace="https://example.org/renat-portfolio">
+  <bpmn:process id="Process_risk-to-be" name="Обработка обращения" isExecutable="false">
+    <bpmn:laneSet id="Lanes_risk-to-be">
+      <bpmn:lane id="T_Trader" name="Трейдер">
+        <bpmn:flowNodeRef>T_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Ask</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="T_AI" name="AI / система обработки">
+        <bpmn:flowNodeRef>T_Generate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Reply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_EndAI</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Transfer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="T_Risk" name="Риск-менеджер">
+        <bpmn:flowNodeRef>T_Human</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_EndHuman</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="T_Start" name="Вопрос возник">
+      <bpmn:outgoing>T_f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="T_Ask" name="Задать вопрос">
+      <bpmn:incoming>T_f1</bpmn:incoming>
+      <bpmn:outgoing>T_f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="T_Generate" name="Подготовить ответ по базе знаний">
+      <bpmn:incoming>T_f2</bpmn:incoming>
+      <bpmn:outgoing>T_f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="T_Check" name="Можно ответить?">
+      <bpmn:incoming>T_f3</bpmn:incoming>
+      <bpmn:outgoing>T_f4</bpmn:outgoing>
+      <bpmn:outgoing>T_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="T_Reply" name="Отправить ответ AI">
+      <bpmn:incoming>T_f4</bpmn:incoming>
+      <bpmn:outgoing>T_f5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="T_EndAI" name="Ответ передан">
+      <bpmn:incoming>T_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="T_Transfer" name="Передать вопрос специалисту">
+      <bpmn:incoming>T_f6</bpmn:incoming>
+      <bpmn:outgoing>T_f7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="T_Human" name="Подготовить и передать ответ">
+      <bpmn:incoming>T_f7</bpmn:incoming>
+      <bpmn:outgoing>T_f8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="T_EndHuman" name="Ответ передан">
+      <bpmn:incoming>T_f8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="T_f1" sourceRef="T_Start" targetRef="T_Ask" name="" />
+    <bpmn:sequenceFlow id="T_f2" sourceRef="T_Ask" targetRef="T_Generate" name="" />
+    <bpmn:sequenceFlow id="T_f3" sourceRef="T_Generate" targetRef="T_Check" name="" />
+    <bpmn:sequenceFlow id="T_f4" sourceRef="T_Check" targetRef="T_Reply" name="Да" />
+    <bpmn:sequenceFlow id="T_f5" sourceRef="T_Reply" targetRef="T_EndAI" name="" />
+    <bpmn:sequenceFlow id="T_f6" sourceRef="T_Check" targetRef="T_Transfer" name="Нет" />
+    <bpmn:sequenceFlow id="T_f7" sourceRef="T_Transfer" targetRef="T_Human" name="" />
+    <bpmn:sequenceFlow id="T_f8" sourceRef="T_Human" targetRef="T_EndHuman" name="" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_risk-to-be">
+    <bpmndi:BPMNPlane id="Plane_risk-to-be" bpmnElement="Process_risk-to-be">
+      <bpmndi:BPMNShape id="Shape_T_Trader" bpmnElement="T_Trader" isHorizontal="true">
+        <dc:Bounds x="20" y="30" width="1120" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_AI" bpmnElement="T_AI" isHorizontal="true">
+        <dc:Bounds x="20" y="190" width="1120" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Risk" bpmnElement="T_Risk" isHorizontal="true">
+        <dc:Bounds x="20" y="350" width="1120" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_T_f1" bpmnElement="T_f1">
+        <di:waypoint x="157" y="116.0" />
+        <di:waypoint x="176.0" y="116.0" />
+        <di:waypoint x="176.0" y="115.0" />
+        <di:waypoint x="195" y="115.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f2" bpmnElement="T_f2">
+        <di:waypoint x="340" y="115.0" />
+        <di:waypoint x="362.5" y="115.0" />
+        <di:waypoint x="362.5" y="275.0" />
+        <di:waypoint x="385" y="275.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f3" bpmnElement="T_f3">
+        <di:waypoint x="530" y="275.0" />
+        <di:waypoint x="557.5" y="275.0" />
+        <di:waypoint x="557.5" y="275.0" />
+        <di:waypoint x="585" y="275.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f4" bpmnElement="T_f4">
+        <di:waypoint x="635" y="275.0" />
+        <di:waypoint x="675.0" y="275.0" />
+        <di:waypoint x="675.0" y="275.0" />
+        <di:waypoint x="715" y="275.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f5" bpmnElement="T_f5">
+        <di:waypoint x="860" y="275.0" />
+        <di:waypoint x="940.0" y="275.0" />
+        <di:waypoint x="940.0" y="276.0" />
+        <di:waypoint x="1020" y="276.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f6" bpmnElement="T_f6">
+        <di:waypoint x="635" y="275.0" />
+        <di:waypoint x="642.5" y="275.0" />
+        <di:waypoint x="642.5" y="325.0" />
+        <di:waypoint x="650" y="325.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f7" bpmnElement="T_f7">
+        <di:waypoint x="795" y="325.0" />
+        <di:waypoint x="810.0" y="325.0" />
+        <di:waypoint x="810.0" y="435.0" />
+        <di:waypoint x="825" y="435.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_T_f8" bpmnElement="T_f8">
+        <di:waypoint x="970" y="435.0" />
+        <di:waypoint x="1010.0" y="435.0" />
+        <di:waypoint x="1010.0" y="436.0" />
+        <di:waypoint x="1050" y="436.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_T_Start" bpmnElement="T_Start">
+        <dc:Bounds x="125" y="100" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Ask" bpmnElement="T_Ask">
+        <dc:Bounds x="195" y="85" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Generate" bpmnElement="T_Generate">
+        <dc:Bounds x="385" y="245" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Check" bpmnElement="T_Check">
+        <dc:Bounds x="585" y="250" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Reply" bpmnElement="T_Reply">
+        <dc:Bounds x="715" y="245" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_EndAI" bpmnElement="T_EndAI">
+        <dc:Bounds x="1020" y="260" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Transfer" bpmnElement="T_Transfer">
+        <dc:Bounds x="650" y="305" width="145" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Human" bpmnElement="T_Human">
+        <dc:Bounds x="825" y="405" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_EndHuman" bpmnElement="T_EndHuman">
+        <dc:Bounds x="1050" y="420" width="32" height="32" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
